@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071014" />
+  <title>Rumbo a Platino · 90 Días</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#061014;
+      --bg2:#0b151a;
+      --panel:#101b20;
+      --panel2:#132229;
+      --line:#22343c;
+      --text:#f7fafb;
+      --muted:#99a7ad;
+      --green:#4bd46e;
+      --green2:#1f8d47;
+      --blue:#4a90e2;
+      --purple:#8f62d6;
+      --orange:#ff744d;
+      --gold:#f1b72e;
+      --danger:#ff5f5f;
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(75,212,110,.08), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(74,144,226,.06), transparent 25%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+    }
+    button,input,select,textarea{font:inherit}
+    .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+    .sidebar{
+      position:sticky;top:0;height:100vh;padding:28px 18px;border-right:1px solid var(--line);
+      background:rgba(4,12,16,.94);backdrop-filter:blur(18px);
+    }
+    .brand{
+      font-family:Montserrat,sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;margin:0 0 30px;
+    }
+    .brand span{color:var(--green)}
+    .nav{display:flex;flex-direction:column;gap:8px}
+    .nav button{
+      width:100%;border:0;background:transparent;color:var(--muted);padding:13px 14px;border-radius:14px;text-align:left;cursor:pointer;font-weight:600;
+    }
+    .nav button.active,.nav button:hover{background:linear-gradient(90deg,rgba(75,212,110,.13),rgba(75,212,110,.03));color:var(--green)}
+    .side-quote{
+      margin-top:auto;position:absolute;left:18px;right:18px;bottom:24px;padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(75,212,110,.08),rgba(255,255,255,.02));border:1px solid var(--line);
+    }
+    .side-quote strong{display:block;color:var(--green);margin-top:10px}
+    main{padding:26px;max-width:1500px;width:100%;margin:0 auto}
+    .top{
+      display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:24px
+    }
+    .eyebrow{color:var(--green);text-transform:uppercase;font-size:12px;letter-spacing:2.3px;font-weight:800}
+    h1{font-family:Montserrat,sans-serif;font-size:46px;line-height:1;margin:6px 0 8px;letter-spacing:-1.4px}
+    .subtitle{color:var(--muted)}
+    .quote{max-width:410px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:18px;color:#dbe2e5}
+    .quote b{color:var(--green)}
+    .grid{display:grid;gap:16px}
+    .kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,.006)),var(--panel);
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .kpi{padding:19px 20px}
+    .kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+    .kpi .value{font-size:30px;font-weight:800;margin-top:8px}
+    .kpi .small{font-size:12px;color:var(--muted);margin-top:4px}
+    .progress-ring{
+      width:64px;height:64px;border-radius:50%;display:grid;place-items:center;position:relative;
+      background:conic-gradient(var(--green) calc(var(--p)*1%), #28363c 0)
+    }
+    .progress-ring::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--panel)}
+    .progress-ring span{position:relative;z-index:1;font-weight:800}
+    .section-title{margin:28px 0 14px;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.4px}
+    .basics{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .basic{padding:18px;min-height:310px;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .icon{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:27px;margin:8px 0 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+    .basic h3{margin:0;font-size:15px}
+    .basic .goal{font-size:21px;font-weight:800;margin:18px 0 5px}
+    .basic .hint{color:var(--muted);font-size:12px;min-height:34px}
+    .circle{width:82px;height:82px;border-radius:50%;border:7px solid #2b383e;display:grid;place-items:center;margin:18px 0 14px;font-weight:800;font-size:20px}
+    .basic button,.primary{
+      border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(180deg,var(--green),#35b95c);color:#06240f;font-weight:800;cursor:pointer;box-shadow:0 7px 22px rgba(75,212,110,.18)
+    }
+    .basic button{margin-top:auto;width:100%}
+    .basic.done{outline:2px solid rgba(75,212,110,.35)}
+    .basic.done .circle{border-color:var(--green);color:var(--green)}
+    .two{grid-template-columns:1.15fr .85fr;margin-top:16px}
+    .panel{padding:20px}
+    .panel h2{font-size:15px;margin:0 0 16px}
+    .summary-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .summary-row:last-child{border-bottom:0}
+    .summary-row span{color:var(--muted)}
+    .summary-row strong{font-size:18px}
+    textarea{
+      width:100%;min-height:170px;background:#0b1519;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:14px;resize:vertical;outline:none;
+    }
+    .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+    .day{
+      padding:10px 4px;border-radius:12px;background:#0b1519;border:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px;cursor:pointer
+    }
+    .day.done{background:rgba(75,212,110,.12);border-color:rgba(75,212,110,.38);color:var(--green)}
+    .day.today{outline:2px solid var(--green);color:var(--text)}
+    .day strong{display:block;color:inherit;font-size:14px}
+    .month-grid{grid-template-columns:repeat(4,1fr);margin-top:16px}
+    .month{padding:18px}
+    .month .bar{height:8px;border-radius:999px;background:#24333a;overflow:hidden;margin-top:12px}
+    .month .bar i{display:block;height:100%;background:var(--green);width:0}
+    .month strong{font-size:24px}
+    .sheet{display:none}.sheet.active{display:block}
+    .modal{
+      position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:20
+    }
+    .modal.show{display:flex}
+    .modal-card{width:min(520px,100%);background:var(--panel2);border:1px solid var(--line);border-radius:22px;padding:22px}
+    .modal-card h3{margin-top:0}
+    .field{margin:14px 0}
+    .field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+    .field input,.field select{
+      width:100%;background:#0b1519;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);outline:none
+    }
+    .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+    .secondary{background:#243239;color:var(--text);box-shadow:none}
+    .toast{
+      position:fixed;right:18px;bottom:18px;background:#102119;border:1px solid rgba(75,212,110,.35);color:#dff8e7;padding:12px 16px;border-radius:12px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:30
+    }
+    .toast.show{opacity:1;transform:none}
+    @media (max-width:1100px){
+      .app{grid-template-columns:1fr}.sidebar{display:none}
+      .kpis{grid-template-columns:repeat(2,1fr)} .basics{grid-template-columns:repeat(2,1fr)}
+      .basic:last-child{grid-column:span 2}.two{grid-template-columns:1fr}
+    }
+    @media (max-width:680px){
+      main{padding:16px 12px 90px}
+      .top{display:block}.quote{margin-top:16px}h1{font-size:38px}
+      .kpis{grid-template-columns:1fr 1fr}.basics{grid-template-columns:1fr}
+      .basic:last-child{grid-column:auto}.month-grid{grid-template-columns:1fr 1fr}
+      .mobile-nav{
+        display:grid!important;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:rgba(6,16,20,.96);border-top:1px solid var(--line);z-index:10;
+        padding:8px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+      }
+      .mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:8px 4px}
+      .mobile-nav button.active{color:var(--green)}
+    }
+    .mobile-nav{display:none}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Amway<span>.</span></div>
+    <nav class="nav">
+      <button class="active" data-tab="dashboard">⌂ &nbsp; Dashboard</button>
+      <button data-tab="registro">▣ &nbsp; Registro diario</button>
+      <button data-tab="calendario">◫ &nbsp; Calendario 90 días</button>
+      <button data-tab="volumen">↗ &nbsp; Volumen mensual</button>
+    </nav>
+    <div class="side-quote">
+      Pequeñas acciones todos los días, grandes resultados siempre.
+      <strong>Tú puedes.</strong>
+    </div>
+  </aside>
+
+  <main>
+    <section id="dashboard" class="sheet active">
+      <div class="top">
+        <div>
+          <div class="eyebrow">Rumbo a</div>
+          <h1>PLATINO ◇</h1>
+          <div class="subtitle">Disciplina hoy, libertad mañana.</div>
+        </div>
+        <div class="quote">“No se trata de tener tiempo, se trata de <b>hacer que cuente.</b>”</div>
+      </div>
+
+      <div class="grid kpis">
+        <div class="card kpi"><div class="label">Día actual</div><div class="value" id="dayNow">1 / 90</div><div class="small" id="dateNow">14 AGO 2026</div></div>
+        <div class="card kpi"><div class="label">Progreso general</div><div class="value" id="overall">0%</div><div class="small"><span id="doneDays">0</span> días perfectos</div></div>
+        <div class="card kpi"><div class="label">Racha actual</div><div class="value" id="streak">0 días</div><div class="small">consecutivos</div></div>
+        <div class="card kpi"><div class="label">Fecha meta</div><div class="value" style="font-size:23px">11 NOV 2026</div><div class="small" id="daysLeft">90 días del plan</div></div>
+      </div>
+
+      <div class="section-title">MIS 5 BÁSICOS DIARIOS</div>
+      <div class="grid basics">
+        <div class="card basic" id="card-reading">
+          <div class="icon" style="color:var(--green)">📖</div><h3>1 · LEER</h3><div class="goal">1 HORA</div><div class="hint">Meta diaria</div>
+          <div class="circle" id="readingCircle">0%</div><button onclick="openBasic('reading')">REGISTRAR</button>
+        </div>
+        <div class="card basic" id="card-events">
+          <div class="icon" style="color:var(--blue)">🗓️</div><h3>2 · EVENTOS</h3><div class="goal">3 EVENTOS</div><div class="hint">Open · Seminario · Convención</div>
+          <div class="circle" id="eventsCircle">0%</div><button onclick="openBasic('events')">REGISTRAR</button>
+        </div>
+        <div class="card basic" id="card-volume">
+          <div class="icon" style="color:var(--purple)">🛒</div><h3>3 · VOLUMEN</h3><div class="goal">300 PUNTOS</div><div class="hint">Personales por mes</div>
+          <div class="circle" id="volumeCircle">0%</div><button onclick="openBasic('volume')">REGISTRAR</button>
+        </div>
+        <div class="card basic" id="card-audios">
+          <div class="icon" style="color:var(--orange)">🎧</div><h3>4 · AUDIOS</h3><div class="goal">2 AUDIOS</div><div class="hint">Por día</div>
+          <div class="circle" id="audiosCircle">0%</div><button onclick="openBasic('audios')">REGISTRAR</button>
+        </div>
+        <div class="card basic" id="card-plans">
+          <div class="icon" style="color:var(--gold)">👥</div><h3>5 · DAR EL PLAN</h3><div class="goal">5 PLANES</div><div class="hint">Por día</div>
+          <div class="circle" id="plansCircle">0%</div><button onclick="openBasic('plans')">REGISTRAR</button>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card panel">
+          <h2>RESUMEN DE HOY</h2>
+          <div class="summary-row"><span>Lectura</span><strong id="sumReading">0 / 60 min</strong></div>
+          <div class="summary-row"><span>Eventos</span><strong id="sumEvents">0 / 3</strong></div>
+          <div class="summary-row"><span>Volumen del mes</span><strong id="sumVolume">0 / 300 pts</strong></div>
+          <div class="summary-row"><span>Audios</span><strong id="sumAudios">0 / 2</strong></div>
+          <div class="summary-row"><span>Planes</span><strong id="sumPlans">0 / 5</strong></div>
+          <div class="summary-row"><span>Cumplimiento del día</span><strong id="sumPercent">0%</strong></div>
+        </div>
+        <div class="card panel">
+          <h2>NOTAS DEL DÍA</h2>
+          <textarea id="notes" placeholder="Escribe aquí tus notas, aprendizajes o cosas importantes del día..."></textarea>
+        </div>
+      </div>
+
+      <div class="grid month-grid" id="monthCards"></div>
+    </section>
+
+    <section id="registro" class="sheet">
+      <div class="top"><div><div class="eyebrow">Seguimiento</div><h1 style="font-size:34px">REGISTRO DIARIO</h1><div class="subtitle">Elige un día para consultar o editar tus 5 básicos.</div></div></div>
+      <div class="card panel">
+        <div id="recordList" class="calendar"></div>
+      </div>
+    </section>
+
+    <section id="calendario" class="sheet">
+      <div class="top"><div><div class="eyebrow">Plan completo</div><h1 style="font-size:34px">CALENDARIO 90 DÍAS</h1><div class="subtitle">Verde = día perfecto. Toca cualquier día para abrirlo.</div></div></div>
+      <div class="card panel"><div id="calendar90" class="calendar"></div></div>
+    </section>
+
+    <section id="volumen" class="sheet">
+      <div class="top"><div><div class="eyebrow">300 puntos personales</div><h1 style="font-size:34px">VOLUMEN MENSUAL</h1><div class="subtitle">Seguimiento por mes durante tu plan de 90 días.</div></div></div>
+      <div class="grid month-grid" id="volumePage"></div>
+    </section>
+  </main>
+</div>
+
+<div class="mobile-nav">
+  <button class="active" data-tab="dashboard">Inicio</button>
+  <button data-tab="registro">Registro</button>
+  <button data-tab="calendario">90 días</button>
+  <button data-tab="volumen">Volumen</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h3 id="modalTitle">Registrar</h3>
+    <div id="modalFields"></div>
+    <div class="modal-actions">
+      <button class="primary secondary" onclick="closeModal()">Cancelar</button>
+      <button class="primary" onclick="saveModal()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Guardado ✓</div>
+
+<script>
+const START = new Date(2026,7,14);
+const DAYS = 90;
+let currentIndex = 0;
+let editingBasic = null;
+
+function key(i){ return `platino90_day_${i}` }
+function emptyDay(){ return {reading:0, events:[], volume:0, audios:0, plans:0, notes:""} }
+function getDay(i){ try{return {...emptyDay(), ...(JSON.parse(localStorage.getItem(key(i)))||{})}}catch{return emptyDay()} }
+function setDay(i,d){ localStorage.setItem(key(i),JSON.stringify(d)) }
+function dateFor(i){ const d=new Date(START); d.setDate(d.getDate()+i); return d }
+function fmt(d, short=false){
+  return d.toLocaleDateString('es-MX', short ? {day:'2-digit',month:'short'} : {weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase()
+}
+function clamp(n,a=0,b=100){return Math.max(a,Math.min(b,n))}
+function currentPlanIndex(){
+  const now=new Date(); now.setHours(0,0,0,0);
+  const s=new Date(START); s.setHours(0,0,0,0);
+  return clamp(Math.floor((now-s)/86400000),0,DAYS-1)
+}
+function monthKey(d){ return `${d.getFullYear()}-${d.getMonth()}` }
+function monthVolumeForDate(d){
+  let total=0;
+  for(let i=0;i<DAYS;i++){ const x=dateFor(i); if(monthKey(x)===monthKey(d)) total += Number(getDay(i).volume||0) }
+  return total
+}
+function isPerfect(d, date){
+  const eventBasic = (d.events||[]).length>0;
+  return d.reading>=60 && eventBasic && monthVolumeForDate(date)>=300 && d.audios>=2 && d.plans>=5
+}
+function dayPercent(d,date){
+  const scores=[d.reading>=60,(d.events||[]).length>0,monthVolumeForDate(date)>=300,d.audios>=2,d.plans>=5];
+  return Math.round(scores.filter(Boolean).length/5*100)
+}
+function render(){
+  const d=getDay(currentIndex), date=dateFor(currentIndex);
+  document.getElementById('dayNow').textContent=`${currentIndex+1} / 90`;
+  document.getElementById('dateNow').textContent=fmt(date);
+  let perfect=0;
+  for(let i=0;i<DAYS;i++) if(isPerfect(getDay(i),dateFor(i))) perfect++;
+  document.getElementById('doneDays').textContent=perfect;
+  document.getElementById('overall').textContent=Math.round(perfect/DAYS*100)+'%';
+  document.getElementById('daysLeft').textContent=(DAYS-perfect)+' días por conquistar';
+  let streak=0;
+  for(let i=currentIndex;i>=0;i--){ if(isPerfect(getDay(i),dateFor(i))) streak++; else break }
+  document.getElementById('streak').textContent=streak+' días';
+
+  const mv=monthVolumeForDate(date);
+  const vals={
+    reading:clamp(d.reading/60*100),events:clamp((d.events||[]).length/3*100),
+    volume:clamp(mv/300*100),audios:clamp(d.audios/2*100),plans:clamp(d.plans/5*100)
+  };
+  for(const [k,v] of Object.entries(vals)){
+    document.getElementById(k+'Circle').textContent=Math.round(v)+'%';
+    document.getElementById('card-'+k).classList.toggle('done',v>=100);
+  }
+  document.getElementById('sumReading').textContent=`${d.reading} / 60 min`;
+  document.getElementById('sumEvents').textContent=`${(d.events||[]).length} / 3`;
+  document.getElementById('sumVolume').textContent=`${mv} / 300 pts`;
+  document.getElementById('sumAudios').textContent=`${d.audios} / 2`;
+  document.getElementById('sumPlans').textContent=`${d.plans} / 5`;
+  document.getElementById('sumPercent').textContent=dayPercent(d,date)+'%';
+  document.getElementById('notes').value=d.notes||"";
+  renderCalendars(); renderMonths();
+}
+function openBasic(type){
+  editingBasic=type;
+  const d=getDay(currentIndex);
+  const title={reading:'LEER',events:'EVENTOS',volume:'VOLUMEN',audios:'AUDIOS',plans:'DAR EL PLAN'}[type];
+  document.getElementById('modalTitle').textContent=`Día ${currentIndex+1} · ${title}`;
+  let html='';
+  if(type==='reading') html=`<div class="field"><label>Minutos leídos hoy</label><input id="fieldValue" type="number" min="0" value="${d.reading||0}"></div>`;
+  if(type==='volume') html=`<div class="field"><label>Puntos personales generados hoy</label><input id="fieldValue" type="number" min="0" value="${d.volume||0}"></div>`;
+  if(type==='audios') html=`<div class="field"><label>Audios escuchados hoy</label><input id="fieldValue" type="number" min="0" value="${d.audios||0}"></div>`;
+  if(type==='plans') html=`<div class="field"><label>Planes dados hoy</label><input id="fieldValue" type="number" min="0" value="${d.plans||0}"></div>`;
+  if(type==='events'){
+    const ev=d.events||[];
+    html=`<div class="field"><label>Eventos realizados / asistidos</label>
+      <label><input type="checkbox" class="ev" value="Open" ${ev.includes('Open')?'checked':''}> Open</label><br><br>
+      <label><input type="checkbox" class="ev" value="Seminario" ${ev.includes('Seminario')?'checked':''}> Seminario</label><br><br>
+      <label><input type="checkbox" class="ev" value="Convención" ${ev.includes('Convención')?'checked':''}> Convención</label>
+    </div>`;
+  }
+  document.getElementById('modalFields').innerHTML=html;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function saveModal(){
+  const d=getDay(currentIndex);
+  if(editingBasic==='events') d.events=[...document.querySelectorAll('.ev:checked')].map(x=>x.value);
+  else d[editingBasic]=Number(document.getElementById('fieldValue').value||0);
+  setDay(currentIndex,d); closeModal(); toast(); render();
+}
+document.getElementById('notes').addEventListener('input',e=>{
+  const d=getDay(currentIndex); d.notes=e.target.value; setDay(currentIndex,d);
+});
+function toast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1400)}
+function renderCalendars(){
+  for(const id of ['calendar90','recordList']){
+    const el=document.getElementById(id); el.innerHTML='';
+    for(let i=0;i<DAYS;i++){
+      const d=getDay(i), dt=dateFor(i), div=document.createElement('div');
+      div.className='day'+(isPerfect(d,dt)?' done':'')+(i===currentIndex?' today':'');
+      div.innerHTML=`<strong>${i+1}</strong>${fmt(dt,true)}<br>${dayPercent(d,dt)}%`;
+      div.onclick=()=>{currentIndex=i;showTab('dashboard');render()};
+      el.appendChild(div);
+    }
+  }
+}
+function renderMonths(){
+  const months=[new Date(2026,7,1),new Date(2026,8,1),new Date(2026,9,1),new Date(2026,10,1)];
+  const html=months.map(m=>{
+    const v=monthVolumeForDate(m),p=clamp(v/300*100);
+    const name=m.toLocaleDateString('es-MX',{month:'long',year:'numeric'}).toUpperCase();
+    return `<div class="card month"><div class="eyebrow">${name}</div><strong>${v}</strong> / 300 pts<div class="bar"><i style="width:${p}%"></i></div><div class="small" style="margin-top:8px;color:var(--muted)">${Math.round(p)}% de la meta</div></div>`;
+  }).join('');
+  document.getElementById('monthCards').innerHTML=html;
+  document.getElementById('volumePage').innerHTML=html;
+}
+function showTab(id){
+  document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+currentIndex=currentPlanIndex();
+render();
+</script>
+</body>
+</html>
