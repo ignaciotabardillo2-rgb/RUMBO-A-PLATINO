@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071117">
+<title>Rumbo a Platino · 90 Días</title>
+<style>
+:root{
+  --bg:#071117;
+  --panel:#0e1a20;
+  --panel2:#111f26;
+  --panel3:#0b151a;
+  --line:#23343c;
+  --text:#f6f8f9;
+  --muted:#a5b0b5;
+  --green:#37c765;
+  --green2:#168a43;
+  --emerald:#0b6b3a;
+  --silver:#c9d3d8;
+  --ink:#03090c;
+  --blue:#4b92e0;
+  --purple:#8f62d8;
+  --orange:#ff7249;
+  --gold:#f4b72d;
+  --white:#ffffff;
+  --shadow:0 12px 28px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+body{min-height:100vh;background:
+radial-gradient(circle at 82% 8%,rgba(55,199,101,.08),transparent 26%),
+radial-gradient(circle at 15% 90%,rgba(55,199,101,.045),transparent 28%),
+linear-gradient(145deg,#03090c,#071117 42%,#08151a)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:220px 1fr}
+.sidebar{
+  background:linear-gradient(180deg,#061014 0%,#08171d 100%);
+  border-right:1px solid var(--line);
+  padding:30px 13px 18px;
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+}
+.logo{
+  font-size:33px;font-weight:850;letter-spacing:-2px;margin:0 0 8px 18px;position:relative;width:max-content
+}
+.logo-sub{margin:12px 0 28px 18px;color:#829198;font-size:9px;letter-spacing:2.2px;text-transform:uppercase}
+.logo:after{content:"";position:absolute;left:0;bottom:-4px;width:118px;height:3px;background:var(--green);transform:skewX(-25deg)}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav button{
+  border:0;background:transparent;color:#e3e9eb;padding:13px 14px;border-radius:10px;text-align:left;font-weight:650;font-size:13px
+}
+.nav button.active{background:linear-gradient(90deg,rgba(70,210,105,.15),rgba(70,210,105,.03));color:var(--green);border-left:2px solid var(--green)}
+.nav .ico{display:inline-block;width:28px;font-size:19px;vertical-align:-2px}
+.side-art{margin-top:auto;text-align:center;padding:18px 10px 4px;color:var(--muted)}
+.mountain{height:98px;position:relative;margin:0 auto 14px;width:160px}
+.mountain:before,.mountain:after{content:"";position:absolute;left:8px;right:8px;bottom:20px;height:2px;background:var(--green);transform:rotate(-35deg);transform-origin:left center}
+.mountain:after{left:70px;right:5px;transform:rotate(37deg);transform-origin:right center}
+.flag{position:absolute;left:81px;top:8px;color:var(--green);font-size:35px}
+.side-art p{font-size:12px;line-height:1.7;margin:0}
+.side-art strong{display:block;color:var(--green);font-size:27px;font-family:cursive;font-weight:500;margin-top:8px}
+
+.main{padding:27px 28px 74px;min-width:0}
+.header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:25px}
+.kicker{font-size:15px;letter-spacing:.5px}
+.title{font-size:53px;font-weight:850;line-height:.9;margin:5px 0 10px;letter-spacing:-2px}
+.title span{color:var(--green);font-size:35px;vertical-align:8px;margin-left:8px}
+.subtitle{font-size:16px;color:#e4eaec}
+.quote{display:flex;gap:13px;max-width:360px;font-size:15px;line-height:1.55;color:#e9edef;padding-top:3px}
+.quote .q{font-size:55px;line-height:.7;color:var(--green);font-weight:800}
+.quote small{display:block;color:var(--muted);margin-top:4px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px;min-height:136px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow)}
+.kpi-icon{font-size:48px;color:var(--green);width:64px;text-align:center}
+.kpi-label{font-size:11px;color:#dfe6e8;font-weight:750}
+.kpi-value{font-size:31px;font-weight:800;margin:6px 0 4px}
+.kpi-sub{font-size:12px;color:#d8dfe1}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),#2b3a40 0);position:relative;flex:0 0 auto}
+.ring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel)}
+.ring b{z-index:1;font-size:21px}
+
+.section-heading{display:flex;align-items:center;gap:15px;justify-content:center;margin:28px 0 14px;font-size:16px;font-weight:800}
+.section-heading:before,.section-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--green),transparent);max-width:310px;opacity:.65}
+
+.basics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.basic{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px 14px 14px;min-height:365px;text-align:center;display:flex;flex-direction:column;align-items:center;position:relative;box-shadow:var(--shadow)
+}
+.num{position:absolute;left:12px;top:12px;background:var(--green);color:white;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.basic-icon{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:32px;margin-top:3px;color:white}
+.basic:nth-child(1) .basic-icon{background:linear-gradient(145deg,#54d87b,#249d50)}
+.basic:nth-child(2) .basic-icon{background:linear-gradient(145deg,#5aa2ed,#3278c7)}
+.basic:nth-child(3) .basic-icon{background:linear-gradient(145deg,#9b73df,#7045b1)}
+.basic:nth-child(4) .basic-icon{background:linear-gradient(145deg,#ff805c,#e94e2c)}
+.basic:nth-child(5) .basic-icon{background:linear-gradient(145deg,#f8c33f,#dfa30f)}
+.basic h3{font-size:17px;margin:17px 0 13px}
+.rule{width:100%;height:1px;background:var(--line);margin-bottom:13px}
+.meta-label{font-size:10px;color:var(--muted);font-weight:700}
+.meta{font-size:19px;font-weight:800;margin-top:6px}
+.meta.small{font-size:12px;line-height:1.65;font-weight:500;color:#d8e0e2}
+.basic-ring{--p:0;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),#2a383e 0);position:relative;margin:18px 0 8px}
+.basic-ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--panel)}
+.basic-ring span{z-index:1;font-weight:800;font-size:19px}
+.basic-status{font-size:11px;color:#d8e0e2;min-height:16px}
+.basic button{border:0;border-radius:8px;background:linear-gradient(180deg,#4bd26b,#30ad52);color:white;font-size:12px;font-weight:800;padding:10px 13px;width:100%;margin-top:auto;box-shadow:0 5px 18px rgba(70,210,105,.18)}
+.basic.complete{outline:1px solid rgba(70,210,105,.5)}
+
+.lower{display:grid;grid-template-columns:1.05fr .85fr;gap:15px;margin-top:16px}
+.stack{display:grid;gap:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow)}
+.panel-title{font-size:14px;font-weight:800;margin-bottom:16px}
+.today-row{display:grid;grid-template-columns:repeat(5,1fr) 1.25fr;gap:14px;align-items:center}
+.today-item{text-align:center}
+.mini-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:23px}
+.today-item:nth-child(1) .mini-icon{background:var(--green2)}
+.today-item:nth-child(2) .mini-icon{background:var(--blue)}
+.today-item:nth-child(3) .mini-icon{background:var(--purple)}
+.today-item:nth-child(4) .mini-icon{background:var(--orange)}
+.today-item:nth-child(5) .mini-icon{background:var(--gold)}
+.mini-ring{--p:0;width:42px;height:42px;border:3px solid #d7e1e4;border-radius:50%;margin:12px auto 5px;position:relative}
+.today-item small{font-size:10px;color:var(--muted)}
+.compliance{text-align:center;border-left:1px solid var(--line);padding-left:15px}
+.compliance b{font-size:34px;display:block;margin:4px 0}
+.compliance span{font-size:10px;color:var(--muted);display:block}
+.pill{background:#243138;border-radius:999px;padding:4px 10px;display:inline-block!important;color:#fff!important;margin:5px 0}
+
+.week-row{display:grid;grid-template-columns:1fr 105px;gap:15px;align-items:center}
+.week-circles{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:13px}
+.week-day{text-align:center;color:#dbe3e5;font-size:9px}
+.week-day i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid var(--green);margin:7px auto 4px}
+.week-day.done i{background:var(--green)}
+.week-score{text-align:center}
+.week-score .ring{margin:auto;width:78px;height:78px}
+.notes textarea{width:100%;height:115px;border-radius:10px;background:var(--panel3);border:1px solid var(--line);color:white;padding:12px;resize:none;outline:none}
+.calendar-header{display:grid;grid-template-columns:repeat(7,1fr);font-size:10px;color:#dfe5e7;text-align:center;margin-bottom:9px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.calday{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;color:#dfe5e7;font-size:11px;border:1px solid transparent;cursor:pointer}
+.calday.muted{color:#68787e}
+.calday.today{background:var(--green);color:#071117;font-weight:800}
+.calday.done{border-color:var(--green);color:var(--green)}
+.calday.future{opacity:.75}
+.dates-caption{font-size:9px;color:var(--green);margin-top:9px;text-align:center}
+
+.footer-quote{margin-top:14px;padding:12px 16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;color:#e4eaec;font-size:12px}
+.footer-quote .q{color:var(--green);font-size:30px;font-weight:800}
+
+.bottom-tabs{position:fixed;left:220px;right:0;bottom:0;height:49px;background:#f7f7f7;color:#1d2428;display:flex;align-items:stretch;border-top:1px solid #ddd;z-index:20;overflow-x:auto}
+.bottom-tabs button{border:0;background:transparent;color:#1e2529;padding:0 22px;font-size:11px;white-space:nowrap;border-right:1px solid #ddd}
+.bottom-tabs button.active{color:#16823a;font-weight:800;border-bottom:3px solid #2bab50}
+
+.view{display:none}.view.active{display:block}
+.simple-page{max-width:1100px}
+.simple-page h2{font-size:36px;margin:0 0 8px}
+.simple-page p.lead{color:var(--muted);margin-bottom:22px}
+.days-list{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.day-chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 5px;text-align:center;font-size:11px;color:var(--muted);cursor:pointer}
+.day-chip b{display:block;color:white;font-size:15px;margin-bottom:3px}
+.day-chip.done{border-color:var(--green);background:rgba(70,210,105,.08)}
+.day-chip.sel{outline:2px solid var(--green)}
+.volume-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.volume-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.volume-card strong{font-size:28px}
+.bar{height:9px;background:#28373d;border-radius:999px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--green)}
+.week-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.week-table th,.week-table td{padding:13px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}
+.week-table th{color:var(--muted);font-size:10px;text-transform:uppercase}
+.motivation{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.motive{background:linear-gradient(145deg,rgba(70,210,105,.08),rgba(255,255,255,.01)),var(--panel);border:1px solid var(--line);padding:25px;border-radius:16px;min-height:170px;display:flex;align-items:end;font-size:18px;font-weight:700;line-height:1.45}
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.config-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.config-card label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}
+.config-card input{width:100%;background:var(--panel3);border:1px solid var(--line);color:white;border-radius:9px;padding:11px}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal.show{display:flex}
+.modal-box{width:min(490px,100%);background:#102027;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 25px 70px rgba(0,0,0,.45)}
+.modal-box h3{margin:0 0 16px;font-size:21px}
+.field{margin:13px 0}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.field input{width:100%;background:#091419;border:1px solid var(--line);border-radius:9px;color:white;padding:12px}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;color:#eef2f3}
+.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:800}
+.btn.secondary{background:#26353b;color:white}.btn.primary{background:var(--green);color:#06230f}
+.toast{position:fixed;right:18px;bottom:62px;background:#12331c;border:1px solid rgba(70,210,105,.45);padding:11px 15px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;z-index:120}
+.toast.show{opacity:1;transform:none}
+
+@media(max-width:1050px){
+ .app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:18px 14px 86px}
+ .bottom-tabs{left:0}.kpi-grid{grid-template-columns:1fr 1fr}.basics{grid-template-columns:1fr 1fr}
+ .basic:nth-child(5){grid-column:1/-1}.lower{grid-template-columns:1fr}.header{display:block}.quote{margin-top:18px}
+ .days-list{grid-template-columns:repeat(7,1fr)}.volume-cards{grid-template-columns:1fr 1fr}.heritage{grid-template-columns:1fr 1fr}.heritage-main{grid-column:1/-1}.command{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .title{font-size:42px}.kpi-grid{grid-template-columns:1fr 1fr}.kpi{padding:13px;min-height:112px}.kpi-icon{display:none}
+ .basics{grid-template-columns:1fr}.basic:nth-child(5){grid-column:auto}.today-row{grid-template-columns:repeat(5,1fr)}
+ .compliance{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}
+ .days-list{grid-template-columns:repeat(5,1fr)}.volume-cards{grid-template-columns:1fr}.motivation{grid-template-columns:1fr}.config-grid{grid-template-columns:1fr}
+ .bottom-tabs button{padding:0 15px}.header{margin-bottom:18px}
+}
+
+.heritage{
+  margin:18px 0 20px;display:grid;grid-template-columns:1.1fr repeat(4,.72fr);gap:10px
+}
+.heritage-main,.heritage-item{
+  border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(55,199,101,.025));
+  border-radius:12px;padding:12px 14px;min-height:58px
+}
+.heritage-main{display:flex;align-items:center;gap:12px}
+.heritage-main .year{font-size:24px;font-weight:850;color:var(--green)}
+.heritage-main small,.heritage-item small{color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.heritage-item{text-align:center;display:grid;place-items:center;font-weight:750;font-size:12px}
+.heritage-item i{display:block;width:5px;height:5px;border-radius:50%;background:var(--green);margin:0 auto 5px}
+.command{
+  margin-top:16px;display:grid;grid-template-columns:1.3fr .7fr;gap:15px
+}
+.command-card{
+  background:linear-gradient(135deg,#0d1c22,#0b171c);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden
+}
+.command-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(55,199,101,.12);border-radius:50%;right:-80px;top:-95px}
+.command-title{font-size:10px;letter-spacing:1.8px;color:var(--green);font-weight:800;text-transform:uppercase}
+.command-big{font-size:28px;font-weight:850;margin:7px 0}
+.command-sub{font-size:11px;color:var(--muted);line-height:1.55}
+.scoreline{display:flex;align-items:center;gap:14px;margin-top:12px}
+.scorebar{height:8px;flex:1;background:#26353b;border-radius:999px;overflow:hidden}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--green));width:0}
+.platinum-mark{
+  width:78px;height:78px;margin:auto;border:1px solid rgba(201,211,216,.3);transform:rotate(45deg);display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(201,211,216,.08),rgba(55,199,101,.04));box-shadow:inset 0 0 28px rgba(255,255,255,.025)
+}
+.platinum-mark span{transform:rotate(-45deg);font-size:28px;color:var(--silver)}
+.micro{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">Amway</div>
+  <div class="logo-sub">90 Day Leadership System</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">⌂</span>DASHBOARD</button>
+    <button data-view="registro"><span class="ico">▣</span>REGISTRO DIARIO</button>
+    <button data-view="calendario"><span class="ico">▦</span>CALENDARIO 90 DÍAS</button>
+    <button data-view="volumen"><span class="ico">↗</span>VOLUMEN MENSUAL</button>
+    <button data-view="semanal"><span class="ico">▤</span>RESUMEN SEMANAL</button>
+    <button data-view="progreso"><span class="ico">⌁</span>PROGRESO GENERAL</button>
+    <button data-view="motivacion"><span class="ico">☼</span>MOTIVACIÓN</button>
+    <button data-view="config"><span class="ico">⚙</span>CONFIGURACIÓN</button>
+  </nav>
+  <div class="side-art">
+    <div class="mountain"><div class="flag">⚑</div></div>
+    <p>PEQUEÑAS ACCIONES<br>TODOS LOS DÍAS,<br>GRANDES RESULTADOS<br>SIEMPRE.</p>
+    <strong>Tú puedes.</strong>
+  </div>
+</aside>
+
+<main class="main">
+<section id="dashboard" class="view active">
+  <div class="header">
+    <div>
+      <div class="kicker">RUMBO A</div>
+      <div class="title">PLATINO <span>◇</span></div>
+      <div class="subtitle">Disciplina hoy, libertad mañana.</div>
+    </div>
+    <div class="quote"><div class="q">“</div><div>No se trata de tener tiempo,<br>se trata de <b>hacer que cuente.</b><small>– Amway</small></div></div>
+  </div>
+
+  <div class="heritage">
+    <div class="heritage-main"><div class="year">1959</div><div><small>Legado emprendedor</small><br><b>Construir · Servir · Duplicar</b></div></div>
+    <div class="heritage-item"><div><i></i><small>Fundamento</small><br>LIBERTAD</div></div>
+    <div class="heritage-item"><div><i></i><small>Fundamento</small><br>FAMILIA</div></div>
+    <div class="heritage-item"><div><i></i><small>Fundamento</small><br>ESPERANZA</div></div>
+    <div class="heritage-item"><div><i></i><small>Fundamento</small><br>RECOMPENSA</div></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-icon">🗓</div><div><div class="kpi-label">DÍA ACTUAL</div><div class="kpi-value" id="kDay">1 / 90</div><div class="kpi-sub" id="kDate">Viernes<br>14 AGO 2026</div></div></div>
+    <div class="kpi"><div class="ring" id="generalRing"><b id="generalPct">0%</b></div><div><div class="kpi-label">PROGRESO<br>GENERAL</div><div class="kpi-sub"><span id="perfectDays">0</span> de 90 días</div></div></div>
+    <div class="kpi"><div class="kpi-icon">🔥</div><div><div class="kpi-label">RACHA ACTUAL</div><div class="kpi-value" id="streak">0</div><div class="kpi-sub">días consecutivos</div></div></div>
+    <div class="kpi"><div class="kpi-icon">⚑</div><div><div class="kpi-label">FECHA META</div><div class="kpi-value" style="font-size:19px">11 NOV 2026</div><div class="kpi-sub" id="leftText">Faltan 89 días</div></div></div>
+  </div>
+
+  <div class="section-heading">MIS 5 BÁSICOS DIARIOS</div>
+  <div class="basics">
+    <article class="basic" id="b-reading" style="--accent:var(--green)">
+      <div class="num">1</div><div class="basic-icon">▤</div><h3>LEER</h3><div class="rule"></div>
+      <div class="meta-label">META DIARIA</div><div class="meta">1 HORA</div>
+      <div class="basic-ring" id="r-reading"><span>0%</span></div><div class="basic-status" id="s-reading">0 min / 60 min</div>
+      <button onclick="openModal('reading')">REGISTRAR</button>
+    </article>
+    <article class="basic" id="b-events" style="--accent:var(--blue)">
+      <div class="num">2</div><div class="basic-icon">▦</div><h3>EVENTOS</h3><div class="rule"></div>
+      <div class="meta-label">META</div><div class="meta">3 EVENTOS</div><div class="meta small">○ OPEN<br>○ SEMINARIO<br>○ CONVENCIÓN</div>
+      <div class="basic-ring" id="r-events"><span>0%</span></div>
+      <button onclick="openModal('events')">REGISTRAR</button>
+    </article>
+    <article class="basic" id="b-volume" style="--accent:var(--purple)">
+      <div class="num">3</div><div class="basic-icon">🛒</div><h3>VOLUMEN<br>DEL CONSUMO</h3><div class="rule"></div>
+      <div class="meta-label">META MENSUAL</div><div class="meta">300<br>PUNTOS</div>
+      <div class="basic-ring" id="r-volume"><span>0%</span></div><div class="basic-status" id="s-volume">0 / 300 puntos</div>
+      <button onclick="openModal('volume')">REGISTRAR</button>
+    </article>
+    <article class="basic" id="b-audios" style="--accent:var(--orange)">
+      <div class="num">4</div><div class="basic-icon">◉</div><h3>AUDIOS</h3><div class="rule"></div>
+      <div class="meta-label">META DIARIA</div><div class="meta">2 AUDIOS</div>
+      <div class="basic-ring" id="r-audios"><span>0%</span></div><div class="basic-status" id="s-audios">0 / 2 audios</div>
+      <button onclick="openModal('audios')">REGISTRAR</button>
+    </article>
+    <article class="basic" id="b-plans" style="--accent:var(--gold)">
+      <div class="num">5</div><div class="basic-icon">♙</div><h3>DAR EL PLAN</h3><div class="rule"></div>
+      <div class="meta-label">META DIARIA</div><div class="meta">5 PLANES</div>
+      <div class="basic-ring" id="r-plans"><span>0%</span></div><div class="basic-status" id="s-plans">0 / 5 planes</div>
+      <button onclick="openModal('plans')">REGISTRAR</button>
+    </article>
+  </div>
+
+  <div class="command">
+    <div class="command-card">
+      <div class="command-title">PLATINUM EXECUTION SCORE</div>
+      <div class="command-big"><span id="executionScore">0</span> / 100</div>
+      <div class="command-sub">Tu marcador no mide intención. Mide ejecución diaria de los cinco básicos.</div>
+      <div class="scoreline"><div class="scorebar"><i id="executionBar"></i></div><b id="executionLabel">INICIO</b></div>
+    </div>
+    <div class="command-card" style="text-align:center">
+      <div class="micro">NORTE DEL PLAN</div>
+      <div class="platinum-mark"><span>◇</span></div>
+      <div style="margin-top:14px;font-weight:800">PLATINO</div>
+      <div class="command-sub">90 días de consistencia</div>
+    </div>
+  </div>
+
+  <div class="lower">
+    <div class="stack">
+      <div class="panel">
+        <div class="panel-title">RESUMEN DE HOY</div>
+        <div class="today-row">
+          <div class="today-item"><div class="mini-icon">▤</div><div class="mini-ring"></div><small id="t-reading">0%</small></div>
+          <div class="today-item"><div class="mini-icon">▦</div><div class="mini-ring"></div><small id="t-events">0%</small></div>
+          <div class="today-item"><div class="mini-icon">🛒</div><div class="mini-ring"></div><small id="t-volume">0%</small></div>
+          <div class="today-item"><div class="mini-icon">◉</div><div class="mini-ring"></div><small id="t-audios">0%</small></div>
+          <div class="today-item"><div class="mini-icon">♙</div><div class="mini-ring"></div><small id="t-plans">0%</small></div>
+          <div class="compliance"><span>CUMPLIMIENTO<br>DEL DÍA</span><b id="dayPct">0%</b><span class="pill"><span id="basicsDone">0</span> DE 5</span><span>BÁSICOS<br>COMPLETADOS</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">PROGRESO SEMANAL</div>
+        <div class="week-row">
+          <div><div style="font-size:12px">Semana <span id="weekNum">1</span> <span style="color:var(--muted)" id="weekDates">(14 – 20 AGO)</span></div><div class="week-circles" id="weekCircles"></div></div>
+          <div class="week-score"><div class="ring" id="weekRing"><b id="weekPct">0%</b></div><small style="color:var(--muted)"><span id="weekPerfect">0</span> de 7 días<br>completados</small></div>
+        </div>
+      </div>
+      <div class="footer-quote"><div class="q">“</div><div>La clave no es tener motivación todos los días,<br>la clave es tener disciplina todos los días.</div></div>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <div class="panel-title">CALENDARIO 90 DÍAS</div>
+        <div class="calendar-header"><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div></div>
+        <div class="calendar-grid" id="miniCalendar"></div>
+        <div class="dates-caption">INICIO: 14 AGO 2026 &nbsp; | &nbsp; META: 11 NOV 2026</div>
+      </div>
+      <div class="panel notes">
+        <div class="panel-title">NOTAS DEL DÍA ✎</div>
+        <textarea id="notes" placeholder="Escribe aquí tus notas, ideas, aprendizajes o cosas importantes del día..."></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="registro" class="view simple-page">
+  <h2>REGISTRO DIARIO</h2><p class="lead">Selecciona un día para consultar o modificar tus cinco básicos.</p>
+  <div class="days-list" id="daysList"></div>
+</section>
+
+<section id="calendario" class="view simple-page">
+  <h2>CALENDARIO 90 DÍAS</h2><p class="lead">Cada cuadro verde representa un día perfecto.</p>
+  <div class="days-list" id="fullCalendar"></div>
+</section>
+
+<section id="volumen" class="view simple-page">
+  <h2>VOLUMEN MENSUAL</h2><p class="lead">Meta personal: 300 puntos por mes.</p>
+  <div class="volume-cards" id="volumeCards"></div>
+</section>
+
+<section id="semanal" class="view simple-page">
+  <h2>RESUMEN SEMANAL</h2><p class="lead">Revisión de consistencia a lo largo de las 13 semanas.</p>
+  <table class="week-table"><thead><tr><th>Semana</th><th>Periodo</th><th>Días perfectos</th><th>Cumplimiento</th></tr></thead><tbody id="weekBody"></tbody></table>
+</section>
+
+<section id="progreso" class="view simple-page">
+  <h2>PROGRESO GENERAL</h2><p class="lead">Tu avance acumulado en los 90 días.</p>
+  <div class="volume-cards">
+    <div class="volume-card"><div class="meta-label">LECTURA TOTAL</div><strong id="pRead">0 h</strong><div class="bar"><i id="barRead" style="width:0%"></i></div><small>Meta: 90 horas</small></div>
+    <div class="volume-card"><div class="meta-label">AUDIOS</div><strong id="pAudios">0</strong><div class="bar"><i id="barAudios" style="width:0%"></i></div><small>Meta: 180</small></div>
+    <div class="volume-card"><div class="meta-label">PLANES DADOS</div><strong id="pPlans">0</strong><div class="bar"><i id="barPlans" style="width:0%"></i></div><small>Meta: 450</small></div>
+    <div class="volume-card"><div class="meta-label">DÍAS PERFECTOS</div><strong id="pPerfect">0</strong><div class="bar"><i id="barPerfect" style="width:0%"></i></div><small>Meta: 90</small></div>
+  </div>
+</section>
+
+<section id="motivacion" class="view simple-page">
+  <h2>MOTIVACIÓN</h2><p class="lead">Recordatorios para mantener el enfoque.</p>
+  <div class="motivation">
+    <div class="motive">“Disciplina hoy, libertad mañana.”</div>
+    <div class="motive">“No se trata de tener tiempo, se trata de hacer que cuente.”</div>
+    <div class="motive">“Pequeñas acciones todos los días, grandes resultados siempre.”</div>
+  </div>
+</section>
+
+<section id="config" class="view simple-page">
+  <h2>CONFIGURACIÓN</h2><p class="lead">Tus metas principales del sistema.</p>
+  <div class="config-grid">
+    <div class="config-card"><label>Lectura diaria (minutos)</label><input value="60" disabled></div>
+    <div class="config-card"><label>Audios diarios</label><input value="2" disabled></div>
+    <div class="config-card"><label>Planes diarios</label><input value="5" disabled></div>
+    <div class="config-card"><label>Volumen personal mensual</label><input value="300 puntos" disabled></div>
+  </div>
+</section>
+</main>
+</div>
+
+<div class="bottom-tabs">
+  <button class="active" data-view="dashboard">DASHBOARD</button>
+  <button data-view="registro">REGISTRO DIARIO</button>
+  <button data-view="calendario">CALENDARIO</button>
+  <button data-view="volumen">VOLUMEN MENSUAL</button>
+  <button data-view="semanal">RESUMEN SEMANAL</button>
+  <button data-view="progreso">PROGRESO</button>
+  <button data-view="config">CONFIG</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Registrar</h3>
+    <div id="modalContent"></div>
+    <div class="actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="saveModal()">Guardar</button></div>
+  </div>
+</div>
+<div class="toast" id="toast">Guardado correctamente ✓</div>
+
+<script>
+const START=new Date(2026,7,14), TOTAL=90;
+let current=0, editType=null;
+const storeKey=i=>`rumbo_platino_v2_${i}`;
+const blank=()=>({reading:0,events:[],volume:0,audios:0,plans:0,notes:""});
+function getDay(i){try{return {...blank(),...(JSON.parse(localStorage.getItem(storeKey(i)))||{})}}catch{return blank()}}
+function setDay(i,d){localStorage.setItem(storeKey(i),JSON.stringify(d))}
+function dateAt(i){let d=new Date(START);d.setDate(d.getDate()+i);return d}
+function clamp(x,a=0,b=100){return Math.max(a,Math.min(b,x))}
+function monthId(d){return d.getFullYear()+"-"+d.getMonth()}
+function monthVolume(d){
+ let n=0; for(let i=0;i<TOTAL;i++){let dt=dateAt(i); if(monthId(dt)===monthId(d)) n+=Number(getDay(i).volume||0)} return n
+}
+function scores(d,dt){
+ return [
+   clamp((d.reading||0)/60*100),
+   clamp(((d.events||[]).length)/3*100),
+   clamp(monthVolume(dt)/300*100),
+   clamp((d.audios||0)/2*100),
+   clamp((d.plans||0)/5*100)
+ ];
+}
+function dayPercent(d,dt){let s=scores(d,dt);return Math.round(s.reduce((a,b)=>a+b,0)/5)}
+function basicsCompleted(d,dt){return scores(d,dt).filter(v=>v>=100).length}
+function perfect(d,dt){return basicsCompleted(d,dt)===5}
+function fmtDate(d){
+ return d.toLocaleDateString('es-MX',{weekday:'long',day:'2-digit',month:'short',year:'numeric'}).replace('.','').toUpperCase()
+}
+function todayIndex(){
+ let t=new Date();t.setHours(0,0,0,0);let s=new Date(START);s.setHours(0,0,0,0);
+ return Math.max(0,Math.min(TOTAL-1,Math.floor((t-s)/86400000)))
+}
+function ring(el,p){el.style.setProperty('--p',clamp(p)); let b=el.querySelector('span,b'); if(b)b.textContent=Math.round(clamp(p))+"%"}
+function render(){
+ const d=getDay(current),dt=dateAt(current),sc=scores(d,dt);
+ document.getElementById('kDay').textContent=(current+1)+" / 90";
+ document.getElementById('kDate').innerHTML=fmtDate(dt).replace(",","<br>");
+ let perf=0;for(let i=0;i<TOTAL;i++)if(perfect(getDay(i),dateAt(i)))perf++;
+ document.getElementById('perfectDays').textContent=perf;
+ let general=Math.round(perf/TOTAL*100);document.getElementById('generalPct').textContent=general+"%";ring(document.getElementById('generalRing'),general);
+ let streak=0;for(let i=current;i>=0;i--){if(perfect(getDay(i),dateAt(i)))streak++;else break}
+ document.getElementById('streak').textContent=streak;
+ document.getElementById('leftText').textContent="Faltan "+Math.max(0,TOTAL-current-1)+" días";
+
+ const ids=['reading','events','volume','audios','plans'];
+ ids.forEach((id,ix)=>{
+   ring(document.getElementById('r-'+id),sc[ix]);
+   document.getElementById('b-'+id).classList.toggle('complete',sc[ix]>=100);
+   document.getElementById('t-'+id).textContent=Math.round(sc[ix])+"%";
+ });
+ document.getElementById('s-reading').textContent=(d.reading||0)+" min / 60 min";
+ document.getElementById('s-volume').textContent=monthVolume(dt)+" / 300 puntos";
+ document.getElementById('s-audios').textContent=(d.audios||0)+" / 2 audios";
+ document.getElementById('s-plans').textContent=(d.plans||0)+" / 5 planes";
+ let exec=dayPercent(d,dt);
+ document.getElementById('dayPct').textContent=exec+"%";
+ document.getElementById('basicsDone').textContent=basicsCompleted(d,dt);
+ document.getElementById('executionScore').textContent=exec;
+ document.getElementById('executionBar').style.width=exec+"%";
+ document.getElementById('executionLabel').textContent=exec>=100?"DÍA PERFECTO":exec>=80?"FUERTE":exec>=60?"EN MARCHA":"CONSTRUIR";
+ document.getElementById('notes').value=d.notes||"";
+ renderWeek();renderMiniCalendar();renderLists();renderVolumes();renderWeeksTable();renderProgress();
+}
+function renderWeek(){
+ let w=Math.floor(current/7),start=w*7,end=Math.min(start+6,TOTAL-1),perf=0,html="";
+ for(let i=start;i<=end;i++){
+   let dd=getDay(i),dt=dateAt(i),done=perfect(dd,dt);if(done)perf++;
+   let name=dt.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','').slice(0,1).toUpperCase();
+   html+=`<div class="week-day ${done?'done':''}">${name}<br>${dt.getDate()}<i></i>${dayPercent(dd,dt)}%</div>`;
+ }
+ document.getElementById('weekCircles').innerHTML=html;
+ document.getElementById('weekNum').textContent=w+1;
+ document.getElementById('weekDates').textContent=`(${dateAt(start).getDate()} – ${dateAt(end).getDate()} ${dateAt(end).toLocaleDateString('es-MX',{month:'short'}).replace('.','').toUpperCase()})`;
+ let pct=Math.round(perf/(end-start+1)*100);document.getElementById('weekPct').textContent=pct+"%";document.getElementById('weekPerfect').textContent=perf;ring(document.getElementById('weekRing'),pct);
+}
+function renderMiniCalendar(){
+ let box=document.getElementById('miniCalendar');box.innerHTML="";
+ let first=new Date(2026,7,1), offset=(first.getDay()+6)%7;
+ for(let i=0;i<offset;i++)box.innerHTML+='<div class="calday muted"></div>';
+ for(let day=1;day<=31;day++){
+   let dt=new Date(2026,7,day), idx=Math.floor((dt-START)/86400000),cl="calday";
+   if(idx===current)cl+=" today"; else if(idx>=0&&idx<TOTAL&&perfect(getDay(idx),dateAt(idx)))cl+=" done";
+   else if(idx<0)cl+=" muted"; else cl+=" future";
+   box.innerHTML+=`<div class="${cl}" ${idx>=0&&idx<TOTAL?`onclick="current=${idx};render()"`:''}>${day}</div>`;
+ }
+}
+function renderLists(){
+ let html="";
+ for(let i=0;i<TOTAL;i++){
+   let dt=dateAt(i),d=getDay(i);
+   html+=`<div class="day-chip ${perfect(d,dt)?'done':''} ${i===current?'sel':''}" onclick="current=${i};showView('dashboard');render()"><b>${i+1}</b>${dt.toLocaleDateString('es-MX',{day:'2-digit',month:'short'}).replace('.','')}<br>${dayPercent(d,dt)}%</div>`;
+ }
+ document.getElementById('daysList').innerHTML=html;document.getElementById('fullCalendar').innerHTML=html;
+}
+function renderVolumes(){
+ let months=[new Date(2026,7,1),new Date(2026,8,1),new Date(2026,9,1),new Date(2026,10,1)];
+ document.getElementById('volumeCards').innerHTML=months.map(m=>{
+  let v=monthVolume(m),p=clamp(v/300*100),name=m.toLocaleDateString('es-MX',{month:'long',year:'numeric'}).toUpperCase();
+  return `<div class="volume-card"><div class="meta-label">${name}</div><strong>${v}</strong> / 300 pts<div class="bar"><i style="width:${p}%"></i></div><small>${Math.round(p)}% de la meta</small></div>`;
+ }).join("");
+}
+function renderWeeksTable(){
+ let html="";
+ for(let w=0;w<13;w++){
+   let s=w*7,e=Math.min(s+6,TOTAL-1),p=0;for(let i=s;i<=e;i++)if(perfect(getDay(i),dateAt(i)))p++;
+   let pct=Math.round(p/(e-s+1)*100);
+   html+=`<tr><td>Semana ${w+1}</td><td>${dateAt(s).toLocaleDateString('es-MX',{day:'2-digit',month:'short'})} – ${dateAt(e).toLocaleDateString('es-MX',{day:'2-digit',month:'short'})}</td><td>${p} / ${e-s+1}</td><td>${pct}%</td></tr>`;
+ }
+ document.getElementById('weekBody').innerHTML=html;
+}
+function renderProgress(){
+ let mins=0,a=0,p=0,perf=0;
+ for(let i=0;i<TOTAL;i++){let d=getDay(i),dt=dateAt(i);mins+=Number(d.reading||0);a+=Number(d.audios||0);p+=Number(d.plans||0);if(perfect(d,dt))perf++}
+ let hrs=Math.round(mins/60*10)/10;document.getElementById('pRead').textContent=hrs+" h";document.getElementById('barRead').style.width=clamp(hrs/90*100)+"%";
+ document.getElementById('pAudios').textContent=a;document.getElementById('barAudios').style.width=clamp(a/180*100)+"%";
+ document.getElementById('pPlans').textContent=p;document.getElementById('barPlans').style.width=clamp(p/450*100)+"%";
+ document.getElementById('pPerfect').textContent=perf;document.getElementById('barPerfect').style.width=clamp(perf/90*100)+"%";
+}
+function openModal(type){
+ editType=type;let d=getDay(current),title={reading:"LEER",events:"EVENTOS",volume:"VOLUMEN DEL CONSUMO",audios:"AUDIOS",plans:"DAR EL PLAN"}[type];
+ document.getElementById('modalTitle').textContent=`Día ${current+1} · ${title}`;
+ let h="";
+ if(type==="reading")h=`<div class="field"><label>Minutos leídos hoy</label><input id="val" type="number" min="0" value="${d.reading||0}"></div>`;
+ if(type==="volume")h=`<div class="field"><label>Puntos personales generados hoy</label><input id="val" type="number" min="0" step="1" value="${d.volume||0}"></div>`;
+ if(type==="audios")h=`<div class="field"><label>Audios escuchados hoy</label><input id="val" type="number" min="0" value="${d.audios||0}"></div>`;
+ if(type==="plans")h=`<div class="field"><label>Planes dados hoy</label><input id="val" type="number" min="0" value="${d.plans||0}"></div>`;
+ if(type==="events"){let e=d.events||[];h=`<label class="check"><input class="ev" type="checkbox" value="Open" ${e.includes("Open")?"checked":""}> Open</label><label class="check"><input class="ev" type="checkbox" value="Seminario" ${e.includes("Seminario")?"checked":""}> Seminario</label><label class="check"><input class="ev" type="checkbox" value="Convención" ${e.includes("Convención")?"checked":""}> Convención</label>`}
+ document.getElementById('modalContent').innerHTML=h;document.getElementById('modal').classList.add('show')
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function saveModal(){
+ let d=getDay(current);
+ if(editType==="events")d.events=[...document.querySelectorAll('.ev:checked')].map(x=>x.value); else d[editType]=Number(document.getElementById('val').value||0);
+ setDay(current,d);closeModal();render();showToast()
+}
+function showToast(){let t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1400)}
+document.getElementById('notes').addEventListener('input',e=>{let d=getDay(current);d.notes=e.target.value;setDay(current,d)})
+function showView(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+current=todayIndex();render();
+</script>
+</body>
+</html>
